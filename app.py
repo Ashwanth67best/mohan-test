@@ -111,14 +111,12 @@ elif not st.session_state.logged_in and st.session_state.current_view == "forgot
 
             if st.button("TRIGGER SECURE PIN DISPATCH 📬", use_container_width=True, type="primary"):
                 if email_target.strip() and user_recovery.strip() == "admin":
-                    # Generate a secure 6-digit random number token
                     st.session_state.generated_pin = str(random.randint(100000, 999999))
                     st.success(f"Success! Security Token has been logged for {email_target}!")
                 else:
                     st.error("No administrative account validation keys found!")
 
             if st.session_state.generated_pin:
-                # Custom Enterprise Dispatch Simulation Interface
                 st.markdown(f"""
                 <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 6px solid #00df89; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; margin-bottom: 1.5rem;">
                     <p style="color: #64748b; font-weight: bold; font-size: 0.8rem; margin: 0;">FROM: gateway-service@nexus.ai</p>
@@ -209,3 +207,5 @@ else:
             "Employee ID": ["230510678", "230510679"],
             "Employee Name": ["Ashwanth Dev", "R/RL-234567"],
             "Designation": ["Lead Engineering Prodigy", "Technical Analyst Support"],
+            "Contact Number": ["+91 98401 23456", "+91 98401 99887"]
+        }
