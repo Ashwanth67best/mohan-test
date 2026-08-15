@@ -4,7 +4,7 @@ import pandas as pd
 # 1. PAGE ENGINE CONFIGURATION
 st.set_page_config(page_title="Nexus Enterprise OS", page_icon="🟢", layout="wide")
 
-# 2. BRANDING STYLES (Matches the premium white & green enterprise theme layout!)
+# 2. BRANDING STYLES (Clean enterprise white & green layout themes)
 st.markdown("""
 <style>
     /* Main body aesthetic layout styling */
@@ -33,7 +33,7 @@ st.markdown("""
     }
 
     .brand-title span {
-        color: #00A878; /* Clean enterprise emerald green tint */
+        color: #00A878; /* Premium enterprise emerald green accent */
     }
 
     /* Status tags selectors components */
@@ -46,21 +46,22 @@ st.markdown("""
         font-size: 0.85rem;
     }
 
-    /* Input layout text configurations overlays */
     [data-testid="stHeader"] {
         background-color: rgba(0,0,0,0);
     }
 </style>
 """, unsafe_allow_html=True)
 
-# 3. AUTHENTICATION & STATES DATABASE DICTIONARIES
+# 3. INITIALIZE NAVIGATION STATE PORTS
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
+if "current_view" not in st.session_state:
+    st.session_state.current_view = "login"  # Options: login, forgot_password
 
 # ==========================================
-# PHASE 1: LOGIN CARD & BILLING GATE
+# GATE SCREEN A: MAIN ADMINISTRATIVE LOGIN SIGN-IN
 # ==========================================
-if not st.session_state.logged_in:
+if not st.session_state.logged_in and st.session_state.current_view == "login":
     col1, col2, col3 = st.columns([1, 2, 1])
 
     with col2:
@@ -68,7 +69,6 @@ if not st.session_state.logged_in:
         st.markdown("<h2 style='text-align:center;' class='brand-title'>NEX<span>US</span> Gateway</h2>",
                     unsafe_allow_html=True)
 
-        # Premium Login Card block box representation
         with st.container(border=True):
             st.write("### System Authorization")
             st.caption("Please login to enter your administrative data workspace dashboard node.")
@@ -77,22 +77,82 @@ if not st.session_state.logged_in:
             password = st.text_input("Enter Password", type="password", placeholder="••••••••")
 
             st.markdown("<br>", unsafe_allow_html=True)
-            if st.button("AUTHORIZE ACCOUNT ACCESS &rarr;", use_container_width=True):
-                if user.strip() == "admin" and password.strip() == "nexus123":
-                    st.session_state.logged_in = True
+
+            # Action layout grids for Login and Forgot Password links
+            btn_col, link_col = st.columns([2, 1])
+            with btn_col:
+                if st.button("AUTHORIZE SYSTEM ACCESS &rarr;", use_container_width=True, type="primary"):
+                    if user.strip() == "admin" and password.strip() == "nexus123":
+                        st.session_state.logged_in = True
+                        st.rerun()
+                    else:
+                        st.error("Invalid database master credential match records!")
+            with link_col:
+                if st.button("Forgot Password? ❓", use_container_width=True):
+                    st.session_state.current_view = "forgot_password"
                     st.rerun()
-                else:
-                    st.error("Invalid database master credential signature records match!")
 
         st.markdown(
             "<p style='text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:2rem;'>Copyright © 1998, 2024, All rights reserved.</p>",
             unsafe_allow_html=True)
 
 # ==========================================
-# PHASE 2: INTERACTIVE ENTERPRISE WORKSPACE
+# GATE SCREEN B: UPGRADED FORGOT PASSWORD LINKS MODULE
+# ==========================================
+elif not st.session_state.logged_in and st.session_state.current_view == "forgot_password":
+    col1, col2, col3 = st.columns([1, 2, 1])
+
+    with col2:
+        st.markdown("<br><br><br>", unsafe_allow_html=True)
+        st.markdown("<h2 style='text-align:center;' class='brand-title'>NEX<span>US</span> Recovery</h2>",
+                    unsafe_allow_html=True)
+
+        with st.container(border=True):
+            st.write("### Password Reset Link Manager")
+            st.caption("Provide your registered email account to fetch authentication profiles.")
+
+            user_recovery = st.text_input("Enter User Name Verification", placeholder="e.g. admin")
+            email_target = st.text_input("Enter Registered E-Mail Address", placeholder="username@nexus.ai")
+
+            st.markdown("<br>", unsafe_allow_html=True)
+
+            if st.button("TRIGGER PASSWORD RESET DISPATCH 📬", use_container_width=True, type="primary"):
+                if email_target.strip() and user_recovery.strip() == "admin":
+                    st.success(f"Success! A secure reset link has been dispatched to {email_target}.")
+
+                    # Custom Enterprise Email Layout Render Container Box
+                    st.markdown(f"""
+                    <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 6px solid #00A878; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
+                        <p style="color: #64748b; font-weight: bold; font-size: 0.8rem; margin: 0;">FROM: dispatch@nexus.ai</p>
+                        <p style="color: #64748b; font-weight: bold; font-size: 0.8rem; margin: 0;">TO: {email_target}</p>
+                        <p style="color: #0f172a; font-weight: bold; font-size: 1.1rem; margin: 0.5rem 0 1rem 0;">SUBJECT: Secure Password Reset Token Request Verification</p>
+                        <hr style="border-color: #e2e8f0; margin: 0.5rem 0;">
+                        <p style="color: #334155; font-size: 0.95rem; line-height: 1.5;">
+                            Hello Administrator,<br><br>
+                            A request was made to clear credentials for your Nexus Enterprise OS profile node. Click the secure gateway link below to modify your configuration ruleset parameters:
+                        </p>
+                        <div style="text-align: center; margin: 1.5rem 0;">
+                            <a href="#" style="background-color: #00A878; color: white; padding: 0.6rem 1.5rem; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 0.9rem;">Reset Access Password Key</a>
+                        </div>
+                        <p style="color: #94a3b8; font-size: 0.75rem; margin: 1rem 0 0 0;">Token Registry ID Code: TXN-{user_recovery.upper()}-9942183</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.error("No account matching those validation entry keys found inside system registry maps!")
+
+            if st.button("&larr; Back to System Authorization", use_container_width=True):
+                st.session_state.current_view = "login"
+                st.rerun()
+
+        st.markdown(
+            "<p style='text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:2rem;'>Copyright © 1998, 2024, All rights reserved.</p>",
+            unsafe_allow_html=True)
+
+# ==========================================
+# PHASE 3: MAIN INTERACTIVE DASHBOARD SYSTEM
 # ==========================================
 else:
-    # Render the master custom top menu navbar
+    # Render custom top navbar header
     st.markdown("""
     <div class="enterprise-header">
         <div class="brand-title">NEX<span>US</span> Enterprise System</div>
@@ -100,7 +160,7 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    # Left Control Sidebar Menu Panel Navigator Layout
+    # Left Navigation Sidebar Selection Rules
     st.sidebar.markdown("### 🗺️ MODULE SELECTOR")
     module_page = st.sidebar.radio(
         "Navigate Dashboard Rooms:",
@@ -110,6 +170,7 @@ else:
     st.sidebar.markdown("<hr style='margin:2rem 0;'>", unsafe_allow_html=True)
     if st.sidebar.button("EXIT SECURE SESSION 🚪", use_container_width=True):
         st.session_state.logged_in = False
+        st.session_state.current_view = "login"
         st.rerun()
 
     # MODULE CHANNEL A: WORK LIST LOGS
@@ -117,7 +178,6 @@ else:
         st.subheader("📋 Core Work List Ledger")
         st.caption("Track payment approvals, items, and aging records across regional locations.")
 
-        # Generate the interactive grid spreadsheet data lookups
         work_data = {
             "Select": [True, False],
             "Submission Date": ["12/08/2026 10:15:30", "15/08/2026 11:24:12"],
@@ -125,7 +185,7 @@ else:
             "Expense Head": ["Project Guindy", "Purchase Guindy"],
             "Transfer To": ["Guindy Branch", "Guindy Storage"],
             "Amount (₹)": [10000.00, 15500.00],
-            "Ageing (Days)": [10, 4]
+            "Ageing (Days)": [10, 14]
         }
         df_work = pd.DataFrame(work_data)
         st.data_editor(df_work, hide_index=True, use_container_width=True, height=180)
@@ -145,7 +205,6 @@ else:
     elif module_page == "👥 Employee Registry":
         st.subheader("👥 Internal Employee Management Matrix")
 
-        # Top toolbar action forms buttons
         with st.expander("➕ Add New Employee Profile Record"):
             col_e1, col_e2 = st.columns(2)
             col_e1.text_input("Employee Full Name")
