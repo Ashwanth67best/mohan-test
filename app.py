@@ -20,7 +20,7 @@ st.markdown("""
 
     /* Set narrow block size dimensions to match his layout frame */
     [data-testid="stMainBlockContainer"] {
-        max-width: 1000px !important;
+        max-width: 1200px !important;
         padding-top: 1rem !important;
         padding-bottom: 2rem !important;
         margin: auto !important;
@@ -184,8 +184,10 @@ st.data_editor(
     df,
     hide_index=True,
     use_container_width=True,
-    disabled=True
+    disabled=True,
+    height=250 # Forces the table grid framework box to be taller!
 )
+
 
 # 8. Render Bottom Badge buttons rows items fields
 st.markdown("""
