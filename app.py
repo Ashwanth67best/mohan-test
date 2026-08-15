@@ -45,12 +45,6 @@ st.markdown("""
         border-radius: 4px;
     }
 
-    /* Custom Stylings for Table Data Containers */
-    .table-container {
-        margin-top: 1rem;
-        font-family: 'Arial', sans-serif;
-    }
-
     /* Styling for the bottom green toggle blocks */
     .bottom-badge-container {
         margin-top: 2rem;
